@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Management App</title>
+</head>
+<link rel="stylesheet" href="style.css">
+<body>
+  <div class="container">
+    <h1>Contact Management App</h1>
+
+    <div id="menu" class="menu">
+      <button onclick="showAddContact()">1. Add a Contact</button>
+      <button onclick="showDeleteContact()">2. Delete a Contact</button>
+      <button onclick="viewContacts()">3. View Contacts</button>
+      <button onclick="showSearch()">4. Search Contacts</button>
+      <button onclick="exitApp()">5. Exit</button>
+    </div>
+
+    <div id="add-contact-form" class="hidden">
+      <h2>Add a Contact</h2>
+      <div class="form-group">
+        <label for="name">Name:</label>
+        <input type="text" id="name" placeholder="Enter name" />
+      </div>
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="email" id="email" placeholder="Enter email" />
+      </div>
+      <button onclick="saveContact()">Save Contact</button>
+      <button onclick="backToMenu()">Back</button>
+      <div id="add-message"></div>
+    </div>
+
+    <div id="delete-contact" class="hidden">
+      <h2>Delete a Contact</h2>
+      <div id="delete-list"></div>
+      <button onclick="backToMenu()">Back</button>
+    </div>
+
+    <div id="search-contact" class="hidden">
+      <h2>Search Contacts</h2>
+      <div class="search-box">
+        <input type="text" id="search-input" placeholder="Search by name..." onkeyup="performSearch()" />
+      </div>
+      <div id="search-results"></div>
+      <button onclick="backToMenu()">Back</button>
+    </div>
+
+    <div id="view-contacts" class="hidden">
+      <h2>All Contacts</h2>
+      <div id="contacts-list"></div>
+      <button onclick="backToMenu()">Back</button>
+    </div>
+
+    <div id="exit-message" class="hidden">
+      <h2>Goodbye!</h2>
+      <p>Thank you for using the Contact Management App.</p>
+    </div>
+  </div>
+
+  <script src="scriptIdeal.js"></script>
+</body>
+</html>
